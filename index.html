@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>진진팝 JINJINPOP · 크레파스 가족 애니메이션</title>
-<meta name="description" content="아빠가 우리 집 남매의 진짜 이야기를 크레파스 애니메이션으로 만들었어요. A gentle crayon family cartoon made by a dad.">
+<meta name="description" id="metaDesc" content="아빠가 우리 집 남매의 진짜 이야기를 크레파스 애니메이션으로 만들었어요. A gentle crayon family cartoon made by a dad.">
 <meta property="og:title" content="JINJINPOP · Crayon Family Cartoon">
 <meta property="og:description" content="아빠가 만든 크레파스 가족 애니메이션 · A gentle crayon family cartoon made by a dad">
 <meta property="og:image" content="img/banner.jpg">
@@ -12,12 +12,13 @@
 <link rel="icon" href="img/icon.png">
 <style>
 @font-face{font-family:Jua;src:url(Jua-Regular.ttf) format("truetype");font-display:swap}
-:root{--sky:#dbeaf3;--sky2:#bcd6e8;--sand:#f1dcc1;--ink:#4a3a32;--soft:#7a6a60;--red:#e8543f;--blue:#3d7fd1;--yellow:#f4c542;--green:#4bb59a;--purple:#9a63c9;--orange:#f39a2b;--paper:#fffaf2}
+:root{--body:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Hiragino Sans","Noto Sans JP",sans-serif;--disp:Jua,-apple-system,sans-serif;--dispw:400;
+ --sky:#dbeaf3;--sky2:#bcd6e8;--sand:#f1dcc1;--ink:#4a3a32;--soft:#7a6a60;--red:#e8543f;--blue:#3d7fd1;--yellow:#f4c542;--green:#4bb59a;--purple:#9a63c9;--orange:#f39a2b;--paper:#fffaf2}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.65;
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.65;
  background-image:repeating-linear-gradient(115deg,rgba(150,120,90,.035) 0 2px,transparent 2px 7px)}
-h1,h2,h3,.jua{font-family:Jua,-apple-system,sans-serif;font-weight:400;letter-spacing:.01em}
+h1,h2,h3,.jua{font-family:var(--disp);font-weight:var(--dispw);letter-spacing:.01em}
 a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -30,11 +31,16 @@ header.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
 .logo span b:nth-child(1){color:var(--red)}.logo span b:nth-child(2){color:var(--orange)}.logo span b:nth-child(3){color:var(--yellow)}
 .logo span b:nth-child(4){color:var(--green)}.logo span b:nth-child(5){color:var(--blue)}.logo span b:nth-child(6){color:var(--purple)}
 .logo span b{font-weight:400}
+.logo.jua{font-family:Jua,-apple-system,sans-serif;font-weight:400}
 nav.menu{margin-left:auto;display:flex;gap:18px;font-size:15px}
 nav.menu a{text-decoration:none;color:var(--soft)}nav.menu a:hover{color:var(--ink)}
-.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin-left:8px}
-.lang button{border:0;background:none;padding:4px 10px;white-space:nowrap;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
-.lang button.on{background:var(--ink);color:#fff}
+.lang{margin-left:8px;flex:none}
+.lang select{-webkit-appearance:none;appearance:none;margin:0;border:2px solid var(--ink);border-radius:999px;color:var(--ink);font:inherit;font-size:13px;line-height:1.4;padding:4px 28px 4px 29px;cursor:pointer;max-width:46vw;text-overflow:ellipsis;
+ text-align:center;text-align-last:center;background-color:transparent;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a3a32' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18'/%3E%3C/svg%3E") no-repeat 9px center/15px,
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%234a3a32' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center/10px,transparent}
+.lang select:hover,.lang select:focus-visible{background-color:#fff}
+.lang select:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
 
 /* 첫 화면 */
 .hero{position:relative;background:var(--sky)}
@@ -42,7 +48,7 @@ nav.menu a{text-decoration:none;color:var(--soft)}nav.menu a:hover{color:var(--i
 .hero .cta{position:absolute;left:0;right:0;bottom:7%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 16px;text-align:center}
 .hero .cta p{margin:0;font-size:clamp(16px,2.2vw,22px);background:rgba(255,250,242,.88);padding:6px 16px;border-radius:14px}
 .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:Jua,sans-serif;font-size:19px;padding:11px 22px;border-radius:999px;border:3px solid var(--ink);background:#fff;box-shadow:0 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--disp);font-weight:var(--dispw);font-size:19px;padding:11px 22px;border-radius:999px;border:3px solid var(--ink);background:#fff;box-shadow:0 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
 .btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
 .btn.red{background:var(--red);color:#fff}
 .btn svg{width:22px;height:22px}
@@ -59,7 +65,7 @@ section .sub{text-align:center;color:var(--soft);margin:0 0 32px}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--red);border:4px solid #fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .play::after{content:"";border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:7px}
-.tag{display:inline-block;font-family:Jua,sans-serif;background:var(--yellow);padding:2px 12px;border-radius:999px;font-size:15px}
+.tag{display:inline-block;font-family:var(--disp);font-weight:var(--dispw);background:var(--yellow);padding:2px 12px;border-radius:999px;font-size:15px}
 .latest h3{font-size:28px;margin:10px 0 8px;line-height:1.3}
 .latest p{margin:0 0 18px;color:var(--soft)}
 
@@ -69,7 +75,7 @@ section .sub{text-align:center;color:var(--soft);margin:0 0 32px}
 .ep:hover{transform:translateY(-4px) rotate(-.5deg)}
 .ep .th{position:relative}
 .ep .th img{aspect-ratio:16/9;object-fit:cover;width:100%}
-.ep .num{position:absolute;left:10px;top:10px;font-family:Jua,sans-serif;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:14px}
+.ep .num{position:absolute;left:10px;top:10px;font-family:var(--disp);font-weight:var(--dispw);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:14px}
 .ep .body{padding:12px 14px 16px}
 .ep h3{font-size:19px;margin:0 0 4px;line-height:1.35}
 .ep p{margin:0;font-size:14px;color:var(--soft)}
@@ -79,7 +85,7 @@ section .sub{text-align:center;color:var(--soft);margin:0 0 32px}
 .note{max-width:720px;margin:0 auto;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:34px 34px 28px;position:relative;box-shadow:8px 8px 0 var(--sky2);transform:rotate(-.4deg)}
 .note::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;margin-left:-55px;background:rgba(244,197,66,.75);transform:rotate(2deg)}
 .note p{margin:0 0 14px;font-size:17px}
-.note .sign{text-align:right;font-family:Jua,sans-serif;font-size:20px;margin:6px 0 0}
+.note .sign{text-align:right;font-family:var(--disp);font-weight:var(--dispw);font-size:20px;margin:6px 0 0}
 
 /* 가족 */
 .family{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -101,12 +107,17 @@ section .sub{text-align:center;color:var(--soft);margin:0 0 32px}
 .socials .btn{min-width:200px;justify-content:center}
 footer{padding:28px 0 40px;text-align:center;color:var(--soft);font-size:14px}
 
-[data-l]{display:none}
-html[lang=ko] [data-l=ko],html[lang=en] [data-l=en],html[lang=ja] [data-l=ja]{display:revert}
+/* 글꼴: Jua는 한글·기본 영문만 있어요. 다른 글자는 그 나라 글꼴로 */
+html[lang=es],html[lang=pt],html[lang=fr],html[lang=de]{--disp:"Arial Rounded MT Bold","Arial Rounded MT",ui-rounded,Nunito,"Segoe UI Semibold",-apple-system,sans-serif}
+html[lang=vi]{--disp:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif;--dispw:700}
+html[lang=zh-Hant]{--body:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;--disp:"PingFang TC","Microsoft JhengHei","Noto Sans TC",-apple-system,sans-serif;--dispw:600}
+html[lang=zh-Hans]{--body:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;--disp:"PingFang SC","Microsoft YaHei","Noto Sans SC",-apple-system,sans-serif;--dispw:600}
+html[lang=th]{--body:-apple-system,BlinkMacSystemFont,"Sukhumvit Set",Thonburi,"Leelawadee UI","Noto Sans Thai",sans-serif;--disp:"Sukhumvit Set",Thonburi,"Leelawadee UI","Noto Sans Thai",-apple-system,sans-serif;--dispw:700}
+html[lang=hi]{--body:-apple-system,BlinkMacSystemFont,"Kohinoor Devanagari","Nirmala UI","Noto Sans Devanagari",sans-serif;--disp:"Kohinoor Devanagari","Nirmala UI","Noto Sans Devanagari",-apple-system,sans-serif;--dispw:600}
 
 @media (max-width:820px){
  nav.menu{display:none}
- .lang{margin-left:auto}.lang button{padding:4px 8px;font-size:12px}
+ .lang{margin-left:auto}.lang select{font-size:12px;padding:4px 26px 4px 27px;background-size:14px,9px}
  .logo{font-size:20px}
  .latest{grid-template-columns:1fr}
  .family{grid-template-columns:repeat(2,1fr)}
@@ -123,25 +134,23 @@ html[lang=ko] [data-l=ko],html[lang=en] [data-l=en],html[lang=ja] [data-l=ja]{di
  <div class="wrap">
   <a class="logo jua" href="#"><img src="img/icon.png" alt=""><span><b>JIN</b><b>JIN</b><b>P</b><b>O</b><b>P</b></span></a>
   <nav class="menu">
-   <a href="#episodes"><span data-l="ko">에피소드</span><span data-l="en">Episodes</span><span data-l="ja">エピソード</span></a>
-   <a href="#story"><span data-l="ko">아빠 이야기</span><span data-l="en">Our Story</span><span data-l="ja">パパのはなし</span></a>
-   <a href="#family"><span data-l="ko">우리 가족</span><span data-l="en">The Family</span><span data-l="ja">かぞく</span></a>
+   <a href="#episodes"><span data-k="nav_eps">에피소드</span></a>
+   <a href="#story"><span data-k="nav_story">아빠 이야기</span></a>
+   <a href="#family"><span data-k="nav_family">우리 가족</span></a>
   </nav>
-  <div class="lang" role="group" aria-label="Language">
-   <button data-set="ko">한국어</button><button data-set="en">EN</button><button data-set="ja">日本語</button>
-  </div>
+  <label class="lang"><select id="langSel" aria-label="Language · 언어"></select></label>
  </div>
 </header>
 
 <div class="hero">
- <img src="img/banner.jpg" alt="JINJINPOP Crayon Family Cartoon">
+ <img src="img/banner.jpg" alt="JINJINPOP Crayon Family Cartoon" data-ka="title">
  <div class="cta">
-  <p class="jua"><span data-l="ko">아빠가 우리 집 남매의 진짜 이야기로 만든 크레파스 가족 애니메이션</span><span data-l="en">A gentle crayon family cartoon, made by a dad from his kids' real stories</span><span data-l="ja">パパがわが家の兄妹の本当のお話でつくったクレヨン家族アニメ</span></p>
+  <p class="jua"><span data-k="hero">아빠가 우리 집 남매의 진짜 이야기로 만든 크레파스 가족 애니메이션</span></p>
   <div class="btns">
    <a class="btn red" href="https://www.youtube.com/@jinjinpop.official?sub_confirmation=1" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>
-    <span data-l="ko">유튜브 구독하기</span><span data-l="en">Subscribe on YouTube</span><span data-l="ja">YouTubeで登録</span></a>
-   <a class="btn" href="#episodes"><span data-l="ko">에피소드 보기</span><span data-l="en">Watch episodes</span><span data-l="ja">エピソードを見る</span></a>
+    <span data-k="yt_sub">유튜브 구독하기</span></a>
+   <a class="btn" href="#episodes"><span data-k="watch_eps">에피소드 보기</span></a>
   </div>
  </div>
 </div>
@@ -149,8 +158,8 @@ html[lang=ko] [data-l=ko],html[lang=en] [data-l=en],html[lang=ja] [data-l=ja]{di
 <section id="latest">
  <div class="wrap">
   <svg class="squiggle" viewBox="0 0 120 12"><path d="M2 6q7-6 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0" fill="none" stroke="#e8543f" stroke-width="3" stroke-linecap="round"/></svg>
-  <h2><span data-l="ko">새로 나온 이야기</span><span data-l="en">Newest Episode</span><span data-l="ja">さいしんエピソード</span></h2>
-  <p class="sub"><span data-l="ko">눌러서 바로 보세요</span><span data-l="en">Tap to watch right here</span><span data-l="ja">タップしてすぐ見られます</span></p>
+  <h2><span data-k="latest_h">새로 나온 이야기</span></h2>
+  <p class="sub"><span data-k="latest_sub">눌러서 바로 보세요</span></p>
   <div class="latest" id="latestBox"></div>
  </div>
 </section>
@@ -158,35 +167,21 @@ html[lang=ko] [data-l=ko],html[lang=en] [data-l=en],html[lang=ja] [data-l=ja]{di
 <section id="episodes" style="padding-top:20px">
  <div class="wrap">
   <svg class="squiggle" viewBox="0 0 120 12"><path d="M2 6q7-6 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0" fill="none" stroke="#3d7fd1" stroke-width="3" stroke-linecap="round"/></svg>
-  <h2><span data-l="ko">모든 에피소드</span><span data-l="en">All Episodes</span><span data-l="ja">ぜんぶのエピソード</span></h2>
-  <p class="sub"><span data-l="ko">대사 없이도 웃을 수 있어요 · 한 편에 4~5분</span><span data-l="en">Funny without words · 4–5 minutes each</span><span data-l="ja">セリフがなくても笑える · 1話4〜5分</span></p>
+  <h2><span data-k="eps_h">모든 에피소드</span></h2>
+  <p class="sub"><span data-k="eps_sub">대사 없이도 웃을 수 있어요 · 한 편에 4~5분</span></p>
   <div class="eps" id="epList"></div>
  </div>
 </section>
 
 <section id="story" class="story">
  <div class="wrap">
-  <h2><span data-l="ko">아빠가 이걸 만든 이유</span><span data-l="en">Why a Dad Made This</span><span data-l="ja">パパがつくったわけ</span></h2>
-  <p class="sub"><span data-l="ko">진진팝 이야기</span><span data-l="en">The JINJINPOP story</span><span data-l="ja">ジンジンポップのおはなし</span></p>
+  <h2><span data-k="story_h">아빠가 이걸 만든 이유</span></h2>
+  <p class="sub"><span data-k="story_sub">진진팝 이야기</span></p>
   <div class="note">
-   <div data-l="ko">
-    <p>아이들에게 보여 줄 영상을 찾다 보면 너무 자극적인 영상이 많아서 마음이 아팠어요.</p>
-    <p>그래서 아이들이 편하게 웃고, 부모님도 안심하고 함께 볼 수 있는 애니메이션을 직접 만들기 시작했어요.</p>
-    <p>엘리베이터 버튼을 서로 누르겠다고 다투는 오빠 솔이와 여동생 봄이, 첫눈 위 첫 발자국 경주… 모두 우리 집에서 실제로 있었던 일이에요.</p>
-    <p class="sign">— 솔이·봄이 아빠가</p>
-   </div>
-   <div data-l="en">
-    <p>Whenever I looked for videos to show my children, my heart ached at how many were loud and overstimulating.</p>
-    <p>So I started making the cartoon I wished they could watch: gentle, funny, and safe for the whole family.</p>
-    <p>Big brother Sol and little sister Bom fighting over the elevator button, racing for the first footprint in fresh snow… all of it really happened in our home.</p>
-    <p class="sign">— Sol &amp; Bom's Dad</p>
-   </div>
-   <div data-l="ja">
-    <p>子どもに見せる動画をさがすたびに、刺激の強い動画があまりにも多くて胸が痛みました。</p>
-    <p>だから、子どもが安心して笑えて、親も一緒に見られるアニメを自分でつくりはじめました。</p>
-    <p>エレベーターのボタンをどっちが押すかでけんかするお兄ちゃんのソルと妹のボム、初雪に最初の足あとをつけようと走る朝…ぜんぶ、わが家で本当にあったことです。</p>
-    <p class="sign">— ソルとボムのパパより</p>
-   </div>
+   <p data-k="s1">아이들에게 보여 줄 영상을 찾다 보면 너무 자극적인 영상이 많아서 마음이 아팠어요.</p>
+   <p data-k="s2">그래서 아이들이 편하게 웃고, 부모님도 안심하고 함께 볼 수 있는 애니메이션을 직접 만들기 시작했어요.</p>
+   <p data-k="s3">엘리베이터 버튼을 서로 누르겠다고 다투는 오빠 솔이와 여동생 봄이, 첫눈 위 첫 발자국 경주… 모두 우리 집에서 실제로 있었던 일이에요.</p>
+   <p class="sign" data-k="sign">— 솔이·봄이 아빠가</p>
   </div>
  </div>
 </section>
@@ -194,21 +189,21 @@ html[lang=ko] [data-l=ko],html[lang=en] [data-l=en],html[lang=ja] [data-l=ja]{di
 <section id="family">
  <div class="wrap">
   <svg class="squiggle" viewBox="0 0 120 12"><path d="M2 6q7-6 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0" fill="none" stroke="#4bb59a" stroke-width="3" stroke-linecap="round"/></svg>
-  <h2><span data-l="ko">우리 가족을 소개해요</span><span data-l="en">Meet the Family</span><span data-l="ja">かぞくをしょうかい</span></h2>
-  <p class="sub"><span data-l="ko">오늘은 누가 먼저일까?</span><span data-l="en">Who gets to go first today?</span><span data-l="ja">きょうはだれがいちばん？</span></p>
+  <h2><span data-k="fam_h">우리 가족을 소개해요</span></h2>
+  <p class="sub"><span data-k="fam_sub">오늘은 누가 먼저일까?</span></p>
   <div class="family">
-   <div class="who"><img src="img/sol.jpg" alt="Sol">
-    <h3><span data-l="ko">솔이</span><span data-l="en">Sol</span><span data-l="ja">ソル</span></h3>
-    <p><span data-l="ko">7살 오빠. 뭐든 1등 하고 싶어요</span><span data-l="en">Big brother, 7. Wants to be first at everything</span><span data-l="ja">7さいのお兄ちゃん。なんでもいちばんになりたい</span></p></div>
-   <div class="who"><img src="img/bom.jpg" alt="Bom">
-    <h3><span data-l="ko">봄이</span><span data-l="en">Bom</span><span data-l="ja">ボム</span></h3>
-    <p><span data-l="ko">5살 여동생. 작지만 절대 안 져요</span><span data-l="en">Little sister, 5. Small, but never gives up</span><span data-l="ja">5さいの妹。小さいけど負けない</span></p></div>
-   <div class="who"><img src="img/dad.jpg" alt="Dad">
-    <h3><span data-l="ko">아빠</span><span data-l="en">Dad</span><span data-l="ja">パパ</span></h3>
-    <p><span data-l="ko">늘 엉뚱한 일에 휘말려요</span><span data-l="en">Always gets into silly trouble</span><span data-l="ja">いつもへんなことにまきこまれる</span></p></div>
-   <div class="who"><img src="img/mom.jpg" alt="Mom">
-    <h3><span data-l="ko">엄마</span><span data-l="en">Mom</span><span data-l="ja">ママ</span></h3>
-    <p><span data-l="ko">눈빛 하나로 모두를 멈춰요</span><span data-l="en">Can stop everyone with one look</span><span data-l="ja">ひとにらみでみんなストップ</span></p></div>
+   <div class="who"><img src="img/sol.jpg" alt="Sol" data-ka="sol">
+    <h3><span data-k="sol">솔이</span></h3>
+    <p><span data-k="sol_d">7살 오빠. 뭐든 1등 하고 싶어요</span></p></div>
+   <div class="who"><img src="img/bom.jpg" alt="Bom" data-ka="bom">
+    <h3><span data-k="bom">봄이</span></h3>
+    <p><span data-k="bom_d">5살 여동생. 작지만 절대 안 져요</span></p></div>
+   <div class="who"><img src="img/dad.jpg" alt="Dad" data-ka="dad">
+    <h3><span data-k="dad">아빠</span></h3>
+    <p><span data-k="dad_d">늘 엉뚱한 일에 휘말려요</span></p></div>
+   <div class="who"><img src="img/mom.jpg" alt="Mom" data-ka="mom">
+    <h3><span data-k="mom">엄마</span></h3>
+    <p><span data-k="mom_d">눈빛 하나로 모두를 멈춰요</span></p></div>
   </div>
  </div>
 </section>
@@ -216,20 +211,20 @@ html[lang=ko] [data-l=ko],html[lang=en] [data-l=en],html[lang=ja] [data-l=ja]{di
 <section style="padding-top:10px">
  <div class="wrap">
   <div class="points">
-   <div class="pt"><div class="ic">🖍️</div><h3><span data-l="ko">말 없이도 웃음</span><span data-l="en">Funny without words</span><span data-l="ja">セリフなしで笑える</span></h3>
-    <p><span data-l="ko">어느 나라 아이든, 할머니 할아버지든 같이 봐요</span><span data-l="en">Kids from any country, and grandparents too, can watch together</span><span data-l="ja">どこの国の子も、おじいちゃんおばあちゃんも一緒に</span></p></div>
-   <div class="pt"><div class="ic">🗣️</div><h3><span data-l="ko">아주 쉬운 영어 해설</span><span data-l="en">Super-simple English</span><span data-l="ja">かんたんな英語ナレーション</span></h3>
-    <p><span data-l="ko">"Look! A button!" 보면서 저절로 따라 해요</span><span data-l="en">"Look! A button!" Little ones follow along just by watching</span><span data-l="ja">「Look! A button!」見ながら自然にまねできる</span></p></div>
-   <div class="pt"><div class="ic">🎵</div><h3><span data-l="ko">진짜 악기 음악</span><span data-l="en">Real instruments</span><span data-l="ja">本物の楽器の音楽</span></h3>
-    <p><span data-l="ko">시끄러운 전자음 대신 따뜻한 소리</span><span data-l="en">Warm, real sounds instead of loud electronic noise</span><span data-l="ja">さわがしい電子音ではなく、あたたかい音</span></p></div>
+   <div class="pt"><div class="ic">🖍️</div><h3><span data-k="p1_h">말 없이도 웃음</span></h3>
+    <p><span data-k="p1_d">어느 나라 아이든, 할머니 할아버지든 같이 봐요</span></p></div>
+   <div class="pt"><div class="ic">🗣️</div><h3><span data-k="p2_h">아주 쉬운 영어 해설</span></h3>
+    <p><span data-k="p2_d">"Look! A button!" 보면서 저절로 따라 해요</span></p></div>
+   <div class="pt"><div class="ic">🎵</div><h3><span data-k="p3_h">진짜 악기 음악</span></h3>
+    <p><span data-k="p3_d">시끄러운 전자음 대신 따뜻한 소리</span></p></div>
   </div>
  </div>
 </section>
 
 <section class="follow" id="follow">
  <div class="wrap">
-  <h2><span data-l="ko">새 이야기 소식 받기</span><span data-l="en">Get New Episodes</span><span data-l="ja">新しいお話をうけとる</span></h2>
-  <p class="sub"><span data-l="ko">본편은 유튜브, 짧은 영상은 인스타그램·틱톡에 올라와요</span><span data-l="en">Full episodes on YouTube, short clips on Instagram and TikTok</span><span data-l="ja">本編はYouTube、ショート動画はInstagram・TikTokで</span></p>
+  <h2><span data-k="follow_h">새 이야기 소식 받기</span></h2>
+  <p class="sub"><span data-k="follow_sub">본편은 유튜브, 짧은 영상은 인스타그램·틱톡에 올라와요</span></p>
   <div class="socials">
    <a class="btn red" href="https://www.youtube.com/@jinjinpop.official?sub_confirmation=1" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>YouTube</a>
@@ -242,70 +237,416 @@ html[lang=ko] [data-l=ko],html[lang=en] [data-l=en],html[lang=ja] [data-l=ja]{di
 </section>
 
 <footer>
- <div class="wrap">© 2026 JINJINPOP · <span data-l="ko">아빠가 한 장면씩 만든 크레파스 애니메이션</span><span data-l="en">Made scene by scene by a dad</span><span data-l="ja">パパがひとコマずつつくったクレヨンアニメ</span></div>
+ <div class="wrap">© 2026 JINJINPOP · <span data-k="footer">아빠가 한 장면씩 만든 크레파스 애니메이션</span></div>
 </footer>
 
 <script>
-// 새 회차가 나오면 이 목록 맨 앞에 한 줄만 넣으면 돼요.
-const EPS = [
- {n:5,id:"4HRWsLTwyvI",ko:"캐리어는 내가 탈래!",en:"The Suitcase Ride Is Mine!",ja:"スーツケースにのるのはわたし！",
-  dko:"바닷가 호텔로 여행! 반짝이는 로비에서 캐리어 타기 시합이 열려요. 호텔 아저씨는 자꾸 아빠를 짐으로 착각하고요.",
-  den:"Off to a hotel by the sea! A suitcase race across the shiny lobby, and the hotel man keeps mistaking Dad for luggage.",
-  dja:"海のホテルへ旅行！ぴかぴかのロビーでスーツケースレース。ホテルの人はパパを荷物とまちがえてばかり。"},
- {n:4,id:"47q521aGAzM",ko:"코끼리는 내가 탈래!",en:"I Want to Ride the Elephant!",ja:"ゾウにのりたい！",
-  dko:"봄날 동물원. 장난꾸러기 원숭이가 사육사 열쇠로 우리 문을 다 열어 버렸어요!",
-  den:"A spring day at the zoo, until a cheeky monkey grabs the keys and opens every cage!",
-  dja:"春の動物園。いたずらザルが飼育員さんのカギでおりをぜんぶあけちゃった！"},
- {n:3,id:"00tPp2PtFB4",ko:"카트 자리는 내 거야!",en:"The Cart Seat Is Mine!",ja:"カートのせきはぼくの！",
-  dko:"주말 마트 장보기. 남매는 카트 자리 차지하기 대결, 아빠는 변장하고 시식 코너로!",
-  den:"Weekend shopping: a battle for the cart seat, while Dad sneaks back to the free samples in disguise.",
-  dja:"週末のスーパー。兄妹はカートのせきの取りあい、パパは変装して試食コーナーへ！"},
- {n:2,id:"aSFu3p6LI8k",ko:"첫눈 온 날, 첫 발자국은 내 거야!",en:"First Snow! The First Footprint Is Mine!",ja:"はつゆきの日、さいしょのあしあとはわたしの！",
-  dko:"아무도 안 밟은 새하얀 눈밭. 첫 발자국은 누가 찍을까요?",
-  den:"A perfect, untouched field of snow. Who gets to make the first footprint?",
-  dja:"だれもふんでいないまっ白な雪。さいしょの足あとはだれがつける？"},
- {n:1,id:"EQc2mpB-ikQ",ko:"나도 버튼을 누르고 싶어요!",en:"I Want to Press the Button Too!",ja:"ぼくもボタンをおしたい！",
-  dko:"엘리베이터 버튼, 현관문 버튼, 그리고 화장실 문까지! 버튼만 보면 누가 먼저 누를지 겨뤄요.",
-  den:"The elevator button, the front door button… even the bathroom door! Who presses first?",
-  dja:"エレベーター、げんかん、トイレのドアまで！ボタンを見たらどっちが先におすか勝負！"}
+// 말 목록 (유튜브에 올리는 13개 말과 같아요)
+const LANGS = [
+ ["ko","한국어"],["en","English"],["ja","日本語"],["zh-Hant","繁體中文"],["zh-Hans","简体中文"],
+ ["es","Español"],["pt","Português"],["fr","Français"],["de","Deutsch"],["id","Bahasa Indonesia"],
+ ["th","ไทย"],["vi","Tiếng Việt"],["hi","हिन्दी"]
 ];
-const L = {
- ko:{ep:n=>n+"화",new:"새 에피소드",yt:"유튜브에서 보기"},
- en:{ep:n=>"Ep."+n,new:"New episode",yt:"Watch on YouTube"},
- ja:{ep:n=>"第"+n+"話",new:"さいしんエピソード",yt:"YouTubeで見る"}
+
+// 새 회차가 나오면 이 목록 맨 앞에 한 줄만 넣으면 돼요.
+// 제목(t)은 그 회차 유튜브_업로드/meta.json 의 제목과 같게, 설명(d)은 한 줄로.
+const EPS = [
+ {n:5,id:"4HRWsLTwyvI",
+  t:{ko:"캐리어는 내가 탈래!",en:"The Suitcase Ride Is Mine!",ja:"スーツケースにのるのはぼく！","zh-Hant":"行李箱我來坐！","zh-Hans":"行李箱我来坐！",es:"¡La maleta es para mí!",pt:"A mala é minha!",fr:"La valise, c'est moi qui monte dessus !",de:"Auf dem Koffer fahre ich!",id:"Koper Ini Aku yang Naik!",th:"กระเป๋าเดินทางใบนี้หนูขี่เอง!",vi:"Vali này con cưỡi!",hi:"सूटकेस पर तो मैं बैठूँगा!"},
+  d:{ko:"바닷가 호텔로 여행! 반짝이는 로비에서 캐리어 타기 시합이 열려요. 호텔 아저씨는 자꾸 아빠를 짐으로 착각하고요.",
+   en:"Off to a hotel by the sea! A suitcase race across the shiny lobby, and the hotel man keeps mistaking Dad for luggage.",
+   ja:"海のホテルへ旅行！ぴかぴかのロビーでスーツケースレース。ホテルの人はパパを荷物とまちがえてばかり。",
+   "zh-Hant":"全家去海邊飯店旅行！在亮晶晶的大廳比賽坐行李箱，飯店叔叔還一直把爸爸當成行李。",
+   "zh-Hans":"全家去海边酒店旅行！在亮晶晶的大堂比赛坐行李箱，酒店叔叔还一直把爸爸当成行李。",
+   es:"¡De viaje a un hotel junto al mar! Carrera de maletas por el vestíbulo brillante, y el señor del hotel confunde a Papá con el equipaje.",
+   pt:"Viagem para um hotel na praia! Corrida de malas no saguão brilhante, e o moço do hotel vive confundindo o Papai com bagagem.",
+   fr:"Direction un hôtel au bord de la mer ! Course de valises dans le hall tout brillant, et le monsieur de l'hôtel prend sans cesse Papa pour un bagage.",
+   de:"Ab ins Hotel am Meer! Ein Koffer-Rennen durch die glänzende Lobby – und der Hotelmann hält Papa immer wieder für Gepäck.",
+   id:"Liburan ke hotel tepi laut! Lomba naik koper di lobi yang mengilap, dan petugas hotel terus mengira Ayah itu barang bawaan.",
+   th:"เที่ยวโรงแรมริมทะเล! แข่งขี่กระเป๋าเดินทางในล็อบบี้มันวาว ส่วนพนักงานโรงแรมก็เข้าใจผิดคิดว่าพ่อเป็นกระเป๋าอยู่เรื่อย",
+   vi:"Đi nghỉ ở khách sạn bên biển! Thi cưỡi vali trong sảnh sáng bóng, còn chú nhân viên cứ tưởng bố là hành lý.",
+   hi:"समुद्र किनारे होटल की सैर! चमचमाती लॉबी में सूटकेस रेस, और होटल वाले अंकल बार-बार पापा को सामान समझ बैठते हैं।"}},
+ {n:4,id:"47q521aGAzM",
+  t:{ko:"코끼리는 내가 탈래!",en:"I Want to Ride the Elephant!",ja:"ゾウにのるのはわたし！","zh-Hant":"大象我來騎！","zh-Hans":"大象我来骑！",es:"¡Yo quiero montar en el elefante!",pt:"Eu quero andar no elefante!",fr:"C'est moi qui monte sur l'éléphant !",de:"Ich will auf dem Elefanten reiten!",id:"Aku Mau Naik Gajah!",th:"ช้างตัวนี้หนูขี่เอง!",vi:"Con muốn cưỡi voi!",hi:"हाथी पर तो मैं बैठूँगी!"},
+  d:{ko:"봄날 동물원. 장난꾸러기 원숭이가 사육사 열쇠로 우리 문을 다 열어 버렸어요!",
+   en:"A spring day at the zoo, until a cheeky monkey grabs the keys and opens every cage!",
+   ja:"春の動物園。いたずらザルが飼育員さんのカギでおりをぜんぶあけちゃった！",
+   "zh-Hant":"春天去動物園玩，結果調皮的猴子搶走鑰匙，把籠子全都打開了！",
+   "zh-Hans":"春天去动物园玩，结果调皮的猴子抢走钥匙，把笼子全都打开了！",
+   es:"Un día de primavera en el zoo… ¡hasta que un mono travieso agarra las llaves y abre todas las jaulas!",
+   pt:"Um dia de primavera no zoológico… até que um macaco levado pega as chaves e abre todas as jaulas!",
+   fr:"Une journée de printemps au zoo… jusqu'à ce qu'un singe farceur attrape les clés et ouvre toutes les cages !",
+   de:"Ein Frühlingstag im Zoo – bis ein frecher Affe die Schlüssel schnappt und alle Käfige öffnet!",
+   id:"Hari musim semi di kebun binatang, sampai seekor monyet jahil merebut kunci dan membuka semua kandang!",
+   th:"วันฤดูใบไม้ผลิที่สวนสัตว์ จนกระทั่งเจ้าลิงจอมซนฉกกุญแจไปเปิดกรงทุกกรง!",
+   vi:"Một ngày xuân ở sở thú, cho đến khi chú khỉ tinh nghịch giật chùm chìa khóa và mở tung mọi chuồng!",
+   hi:"चिड़ियाघर में वसंत का एक दिन, तभी एक शरारती बंदर चाबियाँ झपटकर सारे पिंजरे खोल देता है!"}},
+ {n:3,id:"00tPp2PtFB4",
+  t:{ko:"카트 자리는 내 거야!",en:"The Cart Seat Is Mine!",ja:"カートの席はぼくのもの！","zh-Hant":"推車的位子是我的！","zh-Hans":"推车的位子是我的！",es:"¡El asiento del carrito es mío!",pt:"O lugar no carrinho é meu!",fr:"La place dans le caddie, c'est à moi !",de:"Der Platz im Einkaufswagen gehört mir!",id:"Kursi Troli Ini Punyaku!",th:"ที่นั่งรถเข็นเป็นของฉัน!",vi:"Chỗ ngồi xe đẩy là của tớ!",hi:"ट्रॉली की सीट मेरी है!"},
+  d:{ko:"주말 마트 장보기. 남매는 카트 자리 차지하기 대결, 아빠는 변장하고 시식 코너로!",
+   en:"Weekend shopping: a battle for the cart seat, while Dad sneaks back to the free samples in disguise.",
+   ja:"週末のスーパー。兄妹はカートのせきの取りあい、パパは変装して試食コーナーへ！",
+   "zh-Hant":"週末去超市，兄妹搶推車的位子，爸爸卻變裝偷偷跑回試吃區！",
+   "zh-Hans":"周末去超市，兄妹抢推车的位子，爸爸却变装偷偷跑回试吃区！",
+   es:"Compras del fin de semana: pelea por el asiento del carrito, mientras Papá vuelve disfrazado a las muestras gratis.",
+   pt:"Compras de fim de semana: briga pelo lugar no carrinho, enquanto o Papai volta disfarçado para a degustação.",
+   fr:"Les courses du week-end : bataille pour la place dans le caddie, pendant que Papa retourne déguisé aux dégustations.",
+   de:"Wochenendeinkauf: Kampf um den Platz im Einkaufswagen, während Papa sich verkleidet zu den Gratisproben schleicht.",
+   id:"Belanja akhir pekan: rebutan kursi troli, sementara Ayah menyamar dan diam-diam kembali ke stan cicip gratis.",
+   th:"ช้อปปิ้งวันหยุด สองพี่น้องแย่งที่นั่งรถเข็น ส่วนพ่อปลอมตัวแอบกลับไปซุ้มชิมฟรี!",
+   vi:"Đi siêu thị cuối tuần: hai anh em giành chỗ ngồi xe đẩy, còn bố thì cải trang lén quay lại quầy ăn thử!",
+   hi:"वीकेंड की शॉपिंग: ट्रॉली की सीट के लिए जंग, और पापा भेस बदलकर चुपके से फ़्री सैंपल वाले काउंटर पर!"}},
+ {n:2,id:"aSFu3p6LI8k",
+  t:{ko:"첫눈 온 날, 첫 발자국은 내 거야!",en:"First Snow! The First Footprint Is Mine!",ja:"はつゆきの日、さいしょの足あとはぼくのもの！","zh-Hant":"初雪那天，第一個腳印是我的！","zh-Hans":"初雪那天，第一个脚印是我的！",es:"¡Primera nevada! ¡La primera huella es mía!",pt:"Primeira neve! A primeira pegada é minha!",fr:"Première neige ! La première trace de pas est à moi !",de:"Der erste Schnee! Der erste Fußabdruck gehört mir!",id:"Salju Pertama! Jejak Pertama Punyaku!",th:"หิมะแรก! รอยเท้าแรกต้องเป็นของหนู!",vi:"Tuyết đầu mùa! Dấu chân đầu tiên là của con!",hi:"पहली बर्फ़! पहला पैरों का निशान मेरा है!"},
+  d:{ko:"아무도 안 밟은 새하얀 눈밭. 첫 발자국은 누가 찍을까요?",
+   en:"A perfect, untouched field of snow. Who gets to make the first footprint?",
+   ja:"だれもふんでいないまっ白な雪。さいしょの足あとはだれがつける？",
+   "zh-Hant":"一片還沒有人踩過的雪地，第一個腳印會是誰的呢？",
+   "zh-Hans":"一片还没有人踩过的雪地，第一个脚印会是谁的呢？",
+   es:"Nieve blanquita que nadie ha pisado. ¿Quién dejará la primera huella?",
+   pt:"Neve branquinha que ninguém pisou. Quem vai deixar a primeira pegada?",
+   fr:"Une neige toute blanche que personne n'a encore touchée. Qui fera la première trace de pas ?",
+   de:"Unberührter, schneeweißer Schnee. Wer macht den ersten Fußabdruck?",
+   id:"Salju putih bersih yang belum diinjak siapa pun. Siapa yang membuat jejak pertama?",
+   th:"หิมะขาวสะอาดที่ยังไม่มีใครเหยียบ ใครจะได้ทำรอยเท้าแรก?",
+   vi:"Tuyết trắng tinh chưa ai giẫm lên. Ai sẽ in dấu chân đầu tiên?",
+   hi:"एकदम सफ़ेद बर्फ़, जिस पर अभी तक किसी ने पैर नहीं रखा। पहला निशान कौन बनाएगा?"}},
+ {n:1,id:"EQc2mpB-ikQ",
+  t:{ko:"나도 버튼을 누르고 싶어요!",en:"I Want to Press the Button Too!",ja:"ボタンをおしたいの！","zh-Hant":"我也想按按鈕！","zh-Hans":"我也想按按钮！",es:"¡Yo también quiero apretar el botón!",pt:"Eu também quero apertar o botão!",fr:"Moi aussi, je veux appuyer sur le bouton !",de:"Ich will auch den Knopf drücken!",id:"Aku Juga Mau Pencet Tombolnya!",th:"หนูก็อยากกดปุ่มบ้าง!",vi:"Con cũng muốn bấm nút!",hi:"मुझे भी बटन दबाना है!"},
+  d:{ko:"엘리베이터 버튼, 현관문 버튼, 그리고 화장실 문까지! 버튼만 보면 누가 먼저 누를지 겨뤄요.",
+   en:"The elevator button, the front door button… even the bathroom door! Who presses first?",
+   ja:"エレベーター、げんかん、トイレのドアまで！ボタンを見たらどっちが先におすか勝負！",
+   "zh-Hant":"電梯按鈕、大門按鈕，連廁所的門都要比！誰會先按到呢？",
+   "zh-Hans":"电梯按钮、大门按钮，连厕所的门都要比！谁会先按到呢？",
+   es:"El botón del ascensor, el de la puerta… ¡y hasta la puerta del baño! ¿Quién aprieta primero?",
+   pt:"O botão do elevador, o da porta… e até a porta do banheiro! Quem aperta primeiro?",
+   fr:"Le bouton de l'ascenseur, celui de la porte… et même la porte des toilettes ! Qui appuiera en premier ?",
+   de:"Der Aufzugknopf, der Türknopf … und sogar die Badezimmertür! Wer drückt zuerst?",
+   id:"Tombol lift, tombol pintu… bahkan pintu kamar mandi! Siapa yang memencet duluan?",
+   th:"ปุ่มลิฟต์ ปุ่มประตู… ไปจนถึงประตูห้องน้ำ! ใครจะได้กดก่อน?",
+   vi:"Nút thang máy, nút cửa nhà… và cả cửa nhà vệ sinh! Ai bấm trước đây?",
+   hi:"लिफ़्ट का बटन, दरवाज़े का बटन… और बाथरूम का दरवाज़ा भी! पहले कौन दबाएगा?"}}
+];
+
+// 화면 글자 (data-k 이름 → 말별 글)
+const T = {
+ ko:{title:"진진팝 JINJINPOP · 크레파스 가족 애니메이션",
+  nav_eps:"에피소드",nav_story:"아빠 이야기",nav_family:"우리 가족",
+  hero:"아빠가 우리 집 남매의 진짜 이야기로 만든 크레파스 가족 애니메이션",
+  yt_sub:"유튜브 구독하기",watch_eps:"에피소드 보기",
+  latest_h:"새로 나온 이야기",latest_sub:"눌러서 바로 보세요",
+  eps_h:"모든 에피소드",eps_sub:"대사 없이도 웃을 수 있어요 · 한 편에 4~5분",
+  story_h:"아빠가 이걸 만든 이유",story_sub:"진진팝 이야기",
+  s1:"아이들에게 보여 줄 영상을 찾다 보면 너무 자극적인 영상이 많아서 마음이 아팠어요.",
+  s2:"그래서 아이들이 편하게 웃고, 부모님도 안심하고 함께 볼 수 있는 애니메이션을 직접 만들기 시작했어요.",
+  s3:"엘리베이터 버튼을 서로 누르겠다고 다투는 오빠 솔이와 여동생 봄이, 첫눈 위 첫 발자국 경주… 모두 우리 집에서 실제로 있었던 일이에요.",
+  sign:"— 솔이·봄이 아빠가",
+  fam_h:"우리 가족을 소개해요",fam_sub:"오늘은 누가 먼저일까?",
+  sol:"솔이",sol_d:"7살 오빠. 뭐든 1등 하고 싶어요",bom:"봄이",bom_d:"5살 여동생. 작지만 절대 안 져요",
+  dad:"아빠",dad_d:"늘 엉뚱한 일에 휘말려요",mom:"엄마",mom_d:"눈빛 하나로 모두를 멈춰요",
+  p1_h:"말 없이도 웃음",p1_d:"어느 나라 아이든, 할머니 할아버지든 같이 봐요",
+  p2_h:"아주 쉬운 영어 해설",p2_d:"\"Look! A button!\" 보면서 저절로 따라 해요",
+  p3_h:"진짜 악기 음악",p3_d:"시끄러운 전자음 대신 따뜻한 소리",
+  follow_h:"새 이야기 소식 받기",follow_sub:"본편은 유튜브, 짧은 영상은 인스타그램·틱톡에 올라와요",
+  footer:"아빠가 한 장면씩 만든 크레파스 애니메이션",
+  ep:n=>n+"화",new:"새 에피소드",yt:"유튜브에서 보기"},
+ en:{title:"JINJINPOP · Crayon Family Cartoon",
+  nav_eps:"Episodes",nav_story:"Our Story",nav_family:"The Family",
+  hero:"A gentle crayon family cartoon, made by a dad from his kids' real stories",
+  yt_sub:"Subscribe on YouTube",watch_eps:"Watch episodes",
+  latest_h:"Newest Episode",latest_sub:"Tap to watch right here",
+  eps_h:"All Episodes",eps_sub:"Funny without words · 4–5 minutes each",
+  story_h:"Why a Dad Made This",story_sub:"The JINJINPOP story",
+  s1:"Whenever I looked for videos to show my children, my heart ached at how many were loud and overstimulating.",
+  s2:"So I started making the cartoon I wished they could watch: gentle, funny, and safe for the whole family.",
+  s3:"Big brother Sol and little sister Bom fighting over the elevator button, racing for the first footprint in fresh snow… all of it really happened in our home.",
+  sign:"— Sol & Bom's Dad",
+  fam_h:"Meet the Family",fam_sub:"Who gets to go first today?",
+  sol:"Sol",sol_d:"Big brother, 7. Wants to be first at everything",bom:"Bom",bom_d:"Little sister, 5. Small, but never gives up",
+  dad:"Dad",dad_d:"Always gets into silly trouble",mom:"Mom",mom_d:"Can stop everyone with one look",
+  p1_h:"Funny without words",p1_d:"Kids from any country, and grandparents too, can watch together",
+  p2_h:"Super-simple English",p2_d:"\"Look! A button!\" Little ones follow along just by watching",
+  p3_h:"Real instruments",p3_d:"Warm, real sounds instead of loud electronic noise",
+  follow_h:"Get New Episodes",follow_sub:"Full episodes on YouTube, short clips on Instagram and TikTok",
+  footer:"Made scene by scene by a dad",
+  ep:n=>"Ep."+n,new:"New episode",yt:"Watch on YouTube"},
+ ja:{title:"ジンジンポップ JINJINPOP · クレヨン家族アニメ",
+  nav_eps:"エピソード",nav_story:"パパのはなし",nav_family:"かぞく",
+  hero:"パパがわが家の兄妹の本当のお話でつくったクレヨン家族アニメ",
+  yt_sub:"YouTubeで登録",watch_eps:"エピソードを見る",
+  latest_h:"さいしんエピソード",latest_sub:"タップしてすぐ見られます",
+  eps_h:"ぜんぶのエピソード",eps_sub:"セリフがなくても笑える · 1話4〜5分",
+  story_h:"パパがつくったわけ",story_sub:"ジンジンポップのおはなし",
+  s1:"子どもに見せる動画をさがすたびに、刺激の強い動画があまりにも多くて胸が痛みました。",
+  s2:"だから、子どもが安心して笑えて、親も一緒に見られるアニメを自分でつくりはじめました。",
+  s3:"エレベーターのボタンをどっちが押すかでけんかするお兄ちゃんのソルと妹のボム、初雪に最初の足あとをつけようと走る朝…ぜんぶ、わが家で本当にあったことです。",
+  sign:"— ソルとボムのパパより",
+  fam_h:"かぞくをしょうかい",fam_sub:"きょうはだれがいちばん？",
+  sol:"ソル",sol_d:"7さいのお兄ちゃん。なんでもいちばんになりたい",bom:"ボム",bom_d:"5さいの妹。小さいけど負けない",
+  dad:"パパ",dad_d:"いつもへんなことにまきこまれる",mom:"ママ",mom_d:"ひとにらみでみんなストップ",
+  p1_h:"セリフなしで笑える",p1_d:"どこの国の子も、おじいちゃんおばあちゃんも一緒に",
+  p2_h:"かんたんな英語ナレーション",p2_d:"「Look! A button!」見ながら自然にまねできる",
+  p3_h:"本物の楽器の音楽",p3_d:"さわがしい電子音ではなく、あたたかい音",
+  follow_h:"新しいお話をうけとる",follow_sub:"本編はYouTube、ショート動画はInstagram・TikTokで",
+  footer:"パパがひとコマずつつくったクレヨンアニメ",
+  ep:n=>"第"+n+"話",new:"さいしんエピソード",yt:"YouTubeで見る"},
+ "zh-Hant":{title:"JINJINPOP · 蠟筆家庭動畫",
+  nav_eps:"劇集",nav_story:"爸爸的話",nav_family:"我們家",
+  hero:"爸爸用家裡兄妹的真實故事，做成的溫馨蠟筆家庭動畫",
+  yt_sub:"在 YouTube 訂閱",watch_eps:"觀看各集",
+  latest_h:"最新一集",latest_sub:"點一下就能馬上看",
+  eps_h:"所有集數",eps_sub:"沒有對白也能笑 · 每集 4～5 分鐘",
+  story_h:"爸爸為什麼做這部動畫",story_sub:"JINJINPOP 的故事",
+  s1:"每次想找影片給孩子看，總是看到太多刺激的內容，心裡很難過。",
+  s2:"所以我開始自己做動畫，讓孩子可以輕鬆地笑，爸媽也能放心一起看。",
+  s3:"哥哥小松和妹妹小春搶著按電梯按鈕、在初雪上比賽踩出第一個腳印……這些全都是我們家真的發生過的事。",
+  sign:"— 小松和小春的爸爸",
+  fam_h:"認識我們這一家",fam_sub:"今天誰會搶到第一？",
+  sol:"小松",sol_d:"7歲的哥哥，什麼都想當第一",bom:"小春",bom_d:"5歲的妹妹，個子小卻絕不認輸",
+  dad:"爸爸",dad_d:"老是捲進莫名其妙的事",mom:"媽媽",mom_d:"一個眼神就能讓大家停下來",
+  p1_h:"不用對白也好笑",p1_d:"不管哪個國家的孩子，還是爺爺奶奶，都能一起看",
+  p2_h:"超簡單的英文旁白",p2_d:"「Look! A button!」小朋友邊看邊自然跟著說",
+  p3_h:"真正樂器的音樂",p3_d:"不是吵鬧的電子音，而是溫暖的聲音",
+  follow_h:"新故事第一時間收看",follow_sub:"完整版在 YouTube，短片在 Instagram 和 TikTok",
+  footer:"爸爸一格一格親手做的蠟筆動畫",
+  ep:n=>"第"+n+"集",new:"最新一集",yt:"在 YouTube 觀看"},
+ "zh-Hans":{title:"JINJINPOP · 蜡笔家庭动画",
+  nav_eps:"剧集",nav_story:"爸爸的话",nav_family:"我们家",
+  hero:"爸爸用家里兄妹的真实故事，做成的温馨蜡笔家庭动画",
+  yt_sub:"在 YouTube 订阅",watch_eps:"观看各集",
+  latest_h:"最新一集",latest_sub:"点一下就能马上看",
+  eps_h:"所有集数",eps_sub:"没有对白也能笑 · 每集 4～5 分钟",
+  story_h:"爸爸为什么做这部动画",story_sub:"JINJINPOP 的故事",
+  s1:"每次想找视频给孩子看，总是看到太多刺激的内容，心里很难过。",
+  s2:"所以我开始自己做动画，让孩子可以轻松地笑，爸妈也能放心一起看。",
+  s3:"哥哥小松和妹妹小春抢着按电梯按钮、在初雪上比赛踩出第一个脚印……这些全都是我们家真的发生过的事。",
+  sign:"— 小松和小春的爸爸",
+  fam_h:"认识我们这一家",fam_sub:"今天谁会抢到第一？",
+  sol:"小松",sol_d:"7岁的哥哥，什么都想当第一",bom:"小春",bom_d:"5岁的妹妹，个子小却绝不认输",
+  dad:"爸爸",dad_d:"老是卷进莫名其妙的事",mom:"妈妈",mom_d:"一个眼神就能让大家停下来",
+  p1_h:"不用对白也好笑",p1_d:"不管哪个国家的孩子，还是爷爷奶奶，都能一起看",
+  p2_h:"超简单的英文旁白",p2_d:"“Look! A button!”小朋友边看边自然跟着说",
+  p3_h:"真正乐器的音乐",p3_d:"不是吵闹的电子音，而是温暖的声音",
+  follow_h:"新故事第一时间收看",follow_sub:"完整版在 YouTube，短视频在 Instagram 和 TikTok",
+  footer:"爸爸一格一格亲手做的蜡笔动画",
+  ep:n=>"第"+n+"集",new:"最新一集",yt:"在 YouTube 观看"},
+ es:{title:"JINJINPOP · Caricatura familiar de crayones",
+  nav_eps:"Episodios",nav_story:"Nuestra historia",nav_family:"La familia",
+  hero:"Una tierna caricatura familiar de crayones, hecha por un papá con las historias reales de sus hijos",
+  yt_sub:"Suscríbete en YouTube",watch_eps:"Ver episodios",
+  latest_h:"El episodio más nuevo",latest_sub:"Toca para verlo aquí mismo",
+  eps_h:"Todos los episodios",eps_sub:"Divertido sin palabras · 4–5 minutos cada uno",
+  story_h:"Por qué un papá hizo esto",story_sub:"La historia de JINJINPOP",
+  s1:"Cada vez que buscaba videos para mis hijos, me dolía ver cuántos eran ruidosos y demasiado estimulantes.",
+  s2:"Así que empecé a hacer la caricatura que me hubiera gustado que vieran: tierna, divertida y segura para toda la familia.",
+  s3:"El hermano mayor Sol y la hermanita Bom peleando por el botón del ascensor, corriendo para dejar la primera huella en la nieve recién caída… todo pasó de verdad en nuestra casa.",
+  sign:"— El papá de Sol y Bom",
+  fam_h:"Conoce a la familia",fam_sub:"¿Quién irá primero hoy?",
+  sol:"Sol",sol_d:"Hermano mayor, 7 años. Quiere ser el primero en todo",bom:"Bom",bom_d:"Hermanita, 5 años. Pequeña, pero nunca se rinde",
+  dad:"Papá",dad_d:"Siempre se mete en líos graciosos",mom:"Mamá",mom_d:"Con una sola mirada, todos se detienen",
+  p1_h:"Divertido sin palabras",p1_d:"Niños de cualquier país, y también los abuelos, pueden verlo juntos",
+  p2_h:"Inglés supersencillo",p2_d:"\"Look! A button!\" Los peques lo repiten solo con mirar",
+  p3_h:"Instrumentos de verdad",p3_d:"Sonidos cálidos y reales en lugar de ruido electrónico fuerte",
+  follow_h:"Recibe los nuevos episodios",follow_sub:"Episodios completos en YouTube, videos cortos en Instagram y TikTok",
+  footer:"Hecho escena a escena por un papá",
+  ep:n=>"Ep."+n,new:"Nuevo episodio",yt:"Ver en YouTube"},
+ pt:{title:"JINJINPOP · Desenho de família em giz de cera",
+  nav_eps:"Episódios",nav_story:"Nossa história",nav_family:"A família",
+  hero:"Um desenho de família em giz de cera, feito por um pai com as histórias reais dos filhos",
+  yt_sub:"Inscreva-se no YouTube",watch_eps:"Ver episódios",
+  latest_h:"Episódio mais novo",latest_sub:"Toque para assistir aqui mesmo",
+  eps_h:"Todos os episódios",eps_sub:"Engraçado sem falas · 4 a 5 minutos cada",
+  story_h:"Por que um pai fez isto",story_sub:"A história do JINJINPOP",
+  s1:"Sempre que eu procurava vídeos para mostrar aos meus filhos, ficava triste com tantos vídeos barulhentos e agitados demais.",
+  s2:"Então comecei a fazer o desenho que eu queria que eles assistissem: carinhoso, engraçado e seguro para a família toda.",
+  s3:"O irmão mais velho Sol e a irmãzinha Bom brigando pelo botão do elevador, correndo para deixar a primeira pegada na neve fresquinha… tudo isso aconteceu de verdade na nossa casa.",
+  sign:"— Papai do Sol e da Bom",
+  fam_h:"Conheça a família",fam_sub:"Quem vai primeiro hoje?",
+  sol:"Sol",sol_d:"Irmão mais velho, 7 anos. Quer ser o primeiro em tudo",bom:"Bom",bom_d:"Irmãzinha, 5 anos. Pequena, mas nunca desiste",
+  dad:"Papai",dad_d:"Sempre se mete em trapalhadas",mom:"Mamãe",mom_d:"Com um só olhar, faz todo mundo parar",
+  p1_h:"Engraçado sem falas",p1_d:"Crianças de qualquer país, e os avós também, podem assistir juntos",
+  p2_h:"Inglês bem fácil",p2_d:"\"Look! A button!\" Os pequenos repetem só de assistir",
+  p3_h:"Instrumentos de verdade",p3_d:"Sons quentinhos e reais no lugar de barulho eletrônico alto",
+  follow_h:"Receba os episódios novos",follow_sub:"Episódios completos no YouTube, vídeos curtos no Instagram e no TikTok",
+  footer:"Feito cena por cena por um pai",
+  ep:n=>"Ep."+n,new:"Episódio novo",yt:"Assistir no YouTube"},
+ fr:{title:"JINJINPOP · Dessin animé familial aux crayons",
+  nav_eps:"Épisodes",nav_story:"Notre histoire",nav_family:"La famille",
+  hero:"Un doux dessin animé familial aux crayons, créé par un papa à partir des vraies histoires de ses enfants",
+  yt_sub:"S'abonner sur YouTube",watch_eps:"Voir les épisodes",
+  latest_h:"Le tout dernier épisode",latest_sub:"Touchez pour regarder ici",
+  eps_h:"Tous les épisodes",eps_sub:"Drôle sans paroles · 4 à 5 minutes chacun",
+  story_h:"Pourquoi un papa a fait ça",story_sub:"L'histoire de JINJINPOP",
+  s1:"Chaque fois que je cherchais des vidéos pour mes enfants, j'avais le cœur serré de voir tant de vidéos bruyantes et trop excitantes.",
+  s2:"Alors j'ai commencé à créer le dessin animé que j'aurais aimé leur montrer : doux, drôle et rassurant pour toute la famille.",
+  s3:"Le grand frère Sol et la petite sœur Bom qui se disputent le bouton de l'ascenseur, la course pour laisser la première trace dans la neige toute fraîche… tout cela s'est vraiment passé chez nous.",
+  sign:"— Le papa de Sol et Bom",
+  fam_h:"Voici la famille",fam_sub:"Qui passera en premier aujourd'hui ?",
+  sol:"Sol",sol_d:"Grand frère, 7 ans. Veut toujours être le premier",bom:"Bom",bom_d:"Petite sœur, 5 ans. Petite, mais ne lâche jamais rien",
+  dad:"Papa",dad_d:"Toujours embarqué dans des situations loufoques",mom:"Maman",mom_d:"D'un seul regard, elle arrête tout le monde",
+  p1_h:"Drôle sans paroles",p1_d:"Les enfants de tous les pays, et les grands-parents aussi, peuvent regarder ensemble",
+  p2_h:"Anglais tout simple",p2_d:"« Look! A button! » Les petits répètent rien qu'en regardant",
+  p3_h:"De vrais instruments",p3_d:"Des sons chaleureux à la place du bruit électronique",
+  follow_h:"Ne ratez aucun épisode",follow_sub:"Les épisodes complets sur YouTube, les petites vidéos sur Instagram et TikTok",
+  footer:"Fait scène par scène par un papa",
+  ep:n=>"Ép."+n,new:"Nouvel épisode",yt:"Regarder sur YouTube"},
+ de:{title:"JINJINPOP · Familien-Zeichentrickserie im Wachsmalstil",
+  nav_eps:"Folgen",nav_story:"Unsere Geschichte",nav_family:"Die Familie",
+  hero:"Eine liebevolle Familien-Zeichentrickserie im Wachsmalstil – von einem Papa, nach echten Geschichten seiner Kinder",
+  yt_sub:"Auf YouTube abonnieren",watch_eps:"Folgen ansehen",
+  latest_h:"Die neueste Folge",latest_sub:"Antippen und gleich hier ansehen",
+  eps_h:"Alle Folgen",eps_sub:"Lustig ohne Worte · je 4–5 Minuten",
+  story_h:"Warum ein Papa das gemacht hat",story_sub:"Die Geschichte von JINJINPOP",
+  s1:"Immer wenn ich Videos für meine Kinder gesucht habe, tat es mir weh, wie viele davon laut und völlig überdreht waren.",
+  s2:"Also habe ich angefangen, selbst die Zeichentrickserie zu machen, die ich mir für sie gewünscht habe: sanft, lustig und sicher für die ganze Familie.",
+  s3:"Der große Bruder Sol und die kleine Schwester Bom, die sich um den Aufzugknopf streiten, das Wettrennen um den ersten Fußabdruck im frischen Schnee … all das ist bei uns zu Hause wirklich passiert.",
+  sign:"— Der Papa von Sol und Bom",
+  fam_h:"Das ist die Familie",fam_sub:"Wer ist heute als Erstes dran?",
+  sol:"Sol",sol_d:"Großer Bruder, 7. Will bei allem der Erste sein",bom:"Bom",bom_d:"Kleine Schwester, 5. Klein, aber gibt nie auf",
+  dad:"Papa",dad_d:"Gerät ständig in lustige Missgeschicke",mom:"Mama",mom_d:"Ein Blick von ihr, und alle halten inne",
+  p1_h:"Lustig ohne Worte",p1_d:"Kinder aus jedem Land – und auch Oma und Opa – können zusammen zuschauen",
+  p2_h:"Ganz einfaches Englisch",p2_d:"„Look! A button!“ Die Kleinen sprechen beim Zuschauen ganz von selbst mit",
+  p3_h:"Echte Instrumente",p3_d:"Warme, echte Klänge statt lauter Elektro-Töne",
+  follow_h:"Neue Folgen nicht verpassen",follow_sub:"Ganze Folgen auf YouTube, kurze Clips auf Instagram und TikTok",
+  footer:"Szene für Szene von einem Papa gemacht",
+  ep:n=>"Folge "+n,new:"Neue Folge",yt:"Auf YouTube ansehen"},
+ id:{title:"JINJINPOP · Kartun Keluarga Krayon",
+  nav_eps:"Episode",nav_story:"Kisah Kami",nav_family:"Keluarga",
+  hero:"Kartun keluarga krayon yang hangat, dibuat seorang ayah dari kisah nyata anak-anaknya",
+  yt_sub:"Subscribe di YouTube",watch_eps:"Tonton episode",
+  latest_h:"Episode Terbaru",latest_sub:"Ketuk untuk langsung menonton di sini",
+  eps_h:"Semua Episode",eps_sub:"Lucu tanpa kata-kata · 4–5 menit per episode",
+  story_h:"Kenapa Seorang Ayah Membuat Ini",story_sub:"Kisah JINJINPOP",
+  s1:"Setiap kali mencari video untuk anak-anak, hati saya sedih melihat begitu banyak video yang berisik dan terlalu heboh.",
+  s2:"Jadi saya mulai membuat sendiri kartun yang ingin saya tunjukkan kepada mereka: lembut, lucu, dan aman ditonton sekeluarga.",
+  s3:"Kakak Sol dan adik Bom berebut tombol lift, berlomba membuat jejak pertama di salju yang baru turun… semuanya benar-benar terjadi di rumah kami.",
+  sign:"— Ayah Sol dan Bom",
+  fam_h:"Kenalan dengan Keluarga Kami",fam_sub:"Siapa yang duluan hari ini?",
+  sol:"Sol",sol_d:"Kakak laki-laki, 7 tahun. Selalu ingin jadi yang pertama",bom:"Bom",bom_d:"Adik perempuan, 5 tahun. Kecil, tapi pantang menyerah",
+  dad:"Ayah",dad_d:"Selalu terlibat masalah konyol",mom:"Ibu",mom_d:"Cukup satu tatapan, semua langsung diam",
+  p1_h:"Lucu tanpa kata-kata",p1_d:"Anak dari negara mana pun, juga kakek dan nenek, bisa menonton bersama",
+  p2_h:"Bahasa Inggris super sederhana",p2_d:"\"Look! A button!\" Si kecil ikut menirukan cukup dengan menonton",
+  p3_h:"Alat musik sungguhan",p3_d:"Suara asli yang hangat, bukan bunyi elektronik yang bising",
+  follow_h:"Dapatkan Episode Baru",follow_sub:"Episode lengkap di YouTube, video pendek di Instagram dan TikTok",
+  footer:"Dibuat adegan demi adegan oleh seorang ayah",
+  ep:n=>"Ep."+n,new:"Episode baru",yt:"Tonton di YouTube"},
+ th:{title:"JINJINPOP · การ์ตูนครอบครัวสีเทียน",
+  nav_eps:"ทุกตอน",nav_story:"เรื่องของพ่อ",nav_family:"ครอบครัว",
+  hero:"การ์ตูนครอบครัวสีเทียนแสนอบอุ่น ที่พ่อทำขึ้นจากเรื่องจริงของลูก ๆ",
+  yt_sub:"กดติดตามใน YouTube",watch_eps:"ดูทุกตอน",
+  latest_h:"ตอนล่าสุด",latest_sub:"แตะเพื่อดูได้เลยตรงนี้",
+  eps_h:"ทุกตอน",eps_sub:"ขำได้แม้ไม่มีบทพูด · ตอนละ 4–5 นาที",
+  story_h:"ทำไมพ่อถึงทำการ์ตูนนี้",story_sub:"เรื่องราวของ JINJINPOP",
+  s1:"ทุกครั้งที่หาวิดีโอให้ลูกดู พ่อรู้สึกใจไม่ดีเลย เพราะมีวิดีโอที่เสียงดังและเร้าใจเกินไปเยอะมาก",
+  s2:"พ่อเลยเริ่มทำการ์ตูนเอง ให้ลูก ๆ ได้หัวเราะสบาย ๆ และพ่อแม่ก็ดูด้วยกันได้อย่างสบายใจ",
+  s3:"พี่ชายโซลกับน้องสาวบมแย่งกันกดปุ่มลิฟต์ แข่งกันวิ่งไปทำรอยเท้าแรกบนหิมะที่เพิ่งตก… ทั้งหมดนี้เกิดขึ้นจริงที่บ้านของเรา",
+  sign:"— จากพ่อของโซลและบม",
+  fam_h:"มารู้จักครอบครัวเรากัน",fam_sub:"วันนี้ใครจะได้ก่อนนะ?",
+  sol:"โซล",sol_d:"พี่ชาย 7 ขวบ อยากเป็นที่หนึ่งทุกเรื่อง",bom:"บม",bom_d:"น้องสาว 5 ขวบ ตัวเล็กแต่ไม่ยอมแพ้",
+  dad:"พ่อ",dad_d:"มักเข้าไปพัวพันกับเรื่องป่วน ๆ อยู่เสมอ",mom:"แม่",mom_d:"แค่มองทีเดียว ทุกคนก็หยุดกึก",
+  p1_h:"ขำได้ไม่ต้องมีบทพูด",p1_d:"เด็ก ๆ ทุกชาติ หรือแม้แต่ปู่ย่าตายาย ก็ดูด้วยกันได้",
+  p2_h:"ภาษาอังกฤษง่ายสุด ๆ",p2_d:"\"Look! A button!\" เด็ก ๆ ดูไปพูดตามไปได้เอง",
+  p3_h:"ดนตรีจากเครื่องดนตรีจริง",p3_d:"เสียงอบอุ่น แทนเสียงอิเล็กทรอนิกส์ที่ดังหนวกหู",
+  follow_h:"ติดตามตอนใหม่",follow_sub:"ตอนเต็มดูได้ที่ YouTube คลิปสั้นอยู่บน Instagram และ TikTok",
+  footer:"พ่อทำขึ้นทีละฉาก",
+  ep:n=>"ตอนที่ "+n,new:"ตอนใหม่",yt:"ดูบน YouTube"},
+ vi:{title:"JINJINPOP · Hoạt hình gia đình bút sáp",
+  nav_eps:"Các tập",nav_story:"Chuyện của bố",nav_family:"Gia đình",
+  hero:"Phim hoạt hình gia đình bút sáp nhẹ nhàng, do một người bố làm từ chuyện thật của các con",
+  yt_sub:"Đăng ký trên YouTube",watch_eps:"Xem các tập",
+  latest_h:"Tập mới nhất",latest_sub:"Chạm để xem ngay tại đây",
+  eps_h:"Tất cả các tập",eps_sub:"Không cần lời thoại vẫn vui · mỗi tập 4–5 phút",
+  story_h:"Vì sao bố làm phim này",story_sub:"Câu chuyện JINJINPOP",
+  s1:"Mỗi lần tìm video cho con xem, tôi lại thấy đau lòng vì có quá nhiều video ồn ào, kích thích.",
+  s2:"Vì vậy tôi bắt đầu tự làm bộ phim hoạt hình mà tôi mong các con được xem: nhẹ nhàng, vui nhộn và an toàn cho cả nhà.",
+  s3:"Anh trai Sol và em gái Bom tranh nhau bấm nút thang máy, thi nhau in dấu chân đầu tiên trên tuyết mới rơi… tất cả đều thật sự đã xảy ra trong nhà chúng tôi.",
+  sign:"— Bố của Sol và Bom",
+  fam_h:"Làm quen với gia đình",fam_sub:"Hôm nay ai sẽ được đi trước nhỉ?",
+  sol:"Sol",sol_d:"Anh trai, 7 tuổi. Việc gì cũng muốn về nhất",bom:"Bom",bom_d:"Em gái, 5 tuổi. Nhỏ xíu nhưng không bao giờ chịu thua",
+  dad:"Bố",dad_d:"Lúc nào cũng dính vào chuyện dở khóc dở cười",mom:"Mẹ",mom_d:"Chỉ một ánh mắt là cả nhà đứng hình",
+  p1_h:"Không lời vẫn vui",p1_d:"Trẻ em ở bất kỳ nước nào, cả ông bà nữa, đều có thể xem cùng nhau",
+  p2_h:"Tiếng Anh siêu dễ",p2_d:"\"Look! A button!\" Bé vừa xem vừa tự nhiên nói theo",
+  p3_h:"Nhạc cụ thật",p3_d:"Âm thanh ấm áp thay cho tiếng điện tử ồn ào",
+  follow_h:"Nhận tập mới",follow_sub:"Tập đầy đủ trên YouTube, video ngắn trên Instagram và TikTok",
+  footer:"Do một người bố làm từng cảnh một",
+  ep:n=>"Tập "+n,new:"Tập mới",yt:"Xem trên YouTube"},
+ hi:{title:"JINJINPOP · क्रेयॉन फ़ैमिली कार्टून",
+  nav_eps:"एपिसोड",nav_story:"हमारी कहानी",nav_family:"परिवार",
+  hero:"एक प्यारा क्रेयॉन फ़ैमिली कार्टून, जिसे एक पापा ने अपने बच्चों की सच्ची कहानियों से बनाया",
+  yt_sub:"YouTube पर सब्सक्राइब करें",watch_eps:"एपिसोड देखें",
+  latest_h:"सबसे नया एपिसोड",latest_sub:"टैप करें और यहीं देखें",
+  eps_h:"सारे एपिसोड",eps_sub:"बिना बोले भी मज़ेदार · हर एपिसोड 4–5 मिनट",
+  story_h:"एक पापा ने यह क्यों बनाया",story_sub:"JINJINPOP की कहानी",
+  s1:"जब भी मैं अपने बच्चों को दिखाने के लिए वीडियो ढूँढता, इतने सारे शोर-शराबे वाले और ज़रूरत से ज़्यादा उत्तेजक वीडियो देखकर मेरा दिल दुखता था।",
+  s2:"इसलिए मैंने ख़ुद वह कार्टून बनाना शुरू किया जो मैं चाहता था कि वे देखें: प्यारा, मज़ेदार और पूरे परिवार के लिए सुरक्षित।",
+  s3:"बड़ा भाई सोल और छोटी बहन बोम लिफ़्ट का बटन दबाने के लिए लड़ते हुए, ताज़ा बर्फ़ पर पैर का पहला निशान बनाने की दौड़… यह सब सच में हमारे घर में हुआ था।",
+  sign:"— सोल और बोम के पापा",
+  fam_h:"मिलिए परिवार से",fam_sub:"आज पहले किसकी बारी?",
+  sol:"सोल",sol_d:"बड़ा भाई, 7 साल। हर चीज़ में पहला आना चाहता है",bom:"बोम",bom_d:"छोटी बहन, 5 साल। छोटी है, पर कभी हार नहीं मानती",
+  dad:"पापा",dad_d:"हमेशा किसी न किसी मज़ेदार मुसीबत में फँस जाते हैं",mom:"मम्मी",mom_d:"एक नज़र से सबको रोक देती हैं",
+  p1_h:"बिना बोले भी हँसी",p1_d:"किसी भी देश के बच्चे, और दादा-दादी भी, साथ बैठकर देख सकते हैं",
+  p2_h:"बहुत आसान अंग्रेज़ी",p2_d:"\"Look! A button!\" छोटे बच्चे देखते-देखते ही दोहराने लगते हैं",
+  p3_h:"असली वाद्य यंत्रों का संगीत",p3_d:"तेज़ इलेक्ट्रॉनिक शोर नहीं, बल्कि गर्मजोशी भरी असली आवाज़ें",
+  follow_h:"नए एपिसोड पाएँ",follow_sub:"पूरे एपिसोड YouTube पर, छोटे वीडियो Instagram और TikTok पर",
+  footer:"एक पापा ने एक-एक सीन करके बनाया",
+  ep:n=>"एपिसोड "+n,new:"नया एपिसोड",yt:"YouTube पर देखें"}
 };
+
+const OK = LANGS.map(x=>x[0]);
+let cur = "en";
+// 프랑스어는 ! ? : 앞에서 줄이 안 끊기게
+const tx = s => cur==="fr" ? s.replace(/ ([!?:;»])/g,"\u00a0$1").replace(/« /g,"«\u00a0") : s;
 const watch = id => "https://www.youtube.com/watch?v="+id;
 const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function render(lang){
- const t=L[lang], e=EPS[0];
+ const t=T[lang], e=EPS[0], et=tx(e.t[lang]);
  document.getElementById("latestBox").innerHTML =
-  `<div class="player" id="player" role="button" tabindex="0" aria-label="${esc(e[lang])}">
+  `<div class="player" id="player" role="button" tabindex="0" aria-label="${esc(et)}">
      <img src="img/ep${e.n}.jpg" alt=""><span class="play"></span></div>
-   <div><span class="tag">${t.new} · ${t.ep(e.n)}</span>
-     <h3>${esc(e[lang])}</h3><p>${esc(e["d"+lang])}</p>
-     <a class="btn red" href="${watch(e.id)}" target="_blank" rel="noopener">${t.yt}</a></div>`;
+   <div><span class="tag">${esc(t.new)} · ${esc(t.ep(e.n))}</span>
+     <h3>${esc(et)}</h3><p>${esc(tx(e.d[lang]))}</p>
+     <a class="btn red" href="${watch(e.id)}" target="_blank" rel="noopener">${esc(t.yt)}</a></div>`;
  const p=document.getElementById("player");
- const start=()=>{p.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${e.id}?autoplay=1&rel=0" title="${esc(e[lang])}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;p.style.cursor="default";p.onclick=p.onkeydown=null;};
+ const start=()=>{p.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${e.id}?autoplay=1&rel=0&hl=${lang}" title="${esc(et)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;p.style.cursor="default";p.onclick=p.onkeydown=null;p.removeAttribute("role");p.removeAttribute("tabindex");p.removeAttribute("aria-label");};
  p.onclick=start; p.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();start();}};
  document.getElementById("epList").innerHTML = EPS.map(x=>
   `<a class="ep" href="${watch(x.id)}" target="_blank" rel="noopener">
-    <div class="th"><img src="img/ep${x.n}.jpg" alt="" loading="lazy"><span class="num">${t.ep(x.n)}</span></div>
-    <div class="body"><h3>${esc(x[lang])}</h3><p>${esc(x["d"+lang])}</p></div></a>`).join("");
+    <div class="th"><img src="img/ep${x.n}.jpg" alt="" loading="lazy"><span class="num">${esc(t.ep(x.n))}</span></div>
+    <div class="body"><h3>${esc(tx(x.t[lang]))}</h3><p>${esc(tx(x.d[lang]))}</p></div></a>`).join("");
 }
-const OK=["ko","en","ja"];
+
+// "zh-TW" → zh-Hant, "pt-BR" → pt 처럼 브라우저 말 이름을 우리 목록으로 바꿔요
+function pick(tag){
+ if(!tag) return null;
+ tag=String(tag).trim().replace(/_/g,"-").toLowerCase();
+ const exact=OK.find(c=>c.toLowerCase()===tag); if(exact) return exact;
+ const base=tag.split("-")[0];
+ if(base==="zh") return /-hant/.test(tag) ? "zh-Hant" : /-hans/.test(tag) ? "zh-Hans" : /-(tw|hk|mo)\b/.test(tag) ? "zh-Hant" : "zh-Hans";
+ if(base==="in") return "id";
+ return OK.includes(base) ? base : null;
+}
+
+const sel=document.getElementById("langSel");
+sel.innerHTML=LANGS.map(([c,name])=>`<option value="${c}" lang="${c}">${name}</option>`).join("");
+
 function setLang(lang){
- if(!OK.includes(lang)) lang="en";
+ lang=pick(lang)||"en"; cur=lang;
+ const t=T[lang];
  document.documentElement.lang=lang;
- document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.set===lang));
+ sel.value=lang;
+ document.querySelectorAll("[data-k]").forEach(el=>{el.textContent=tx(t[el.dataset.k]);});
+ document.querySelectorAll("[data-ka]").forEach(el=>{el.alt=tx(t[el.dataset.ka]);});
+ document.title=t.title;
+ document.getElementById("metaDesc").setAttribute("content",t.hero);
  try{localStorage.setItem("jjp-lang",lang)}catch(_){}
  render(lang);
 }
-document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.set));
+sel.onchange=()=>setLang(sel.value);
 let saved=null; try{saved=localStorage.getItem("jjp-lang")}catch(_){}
 const q=new URLSearchParams(location.search).get("lang");
-const nav=(navigator.language||"en").slice(0,2);
-setLang([q,saved,nav].find(v=>OK.includes(v))||"en");
+const browser=[...(navigator.languages||[]),navigator.language].map(pick).find(Boolean);
+setLang(pick(q)||pick(saved)||browser||"en");
 </script>
 </body>
 </html>
