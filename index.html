@@ -164,6 +164,15 @@ html[lang=hi]{--body:-apple-system,BlinkMacSystemFont,"Kohinoor Devanagari","Nir
  </div>
 </section>
 
+<section id="marathon" style="padding-top:20px">
+ <div class="wrap">
+  <svg class="squiggle" viewBox="0 0 120 12"><path d="M2 6q7-6 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0" fill="none" stroke="#f39a2b" stroke-width="3" stroke-linecap="round"/></svg>
+  <h2><span id="allH">1~10화 이어 보기</span></h2>
+  <p class="sub"><span data-k="latest_sub">눌러서 바로 보세요</span></p>
+  <div class="latest" id="allBox"></div>
+ </div>
+</section>
+
 <section id="episodes" style="padding-top:20px">
  <div class="wrap">
   <svg class="squiggle" viewBox="0 0 120 12"><path d="M2 6q7-6 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0" fill="none" stroke="#3d7fd1" stroke-width="3" stroke-linecap="round"/></svg>
@@ -342,6 +351,23 @@ const EPS = [
    vi:"Nút thang máy, nút cửa nhà… và cả cửa nhà vệ sinh! Ai bấm trước đây?",
    hi:"लिफ़्ट का बटन, दरवाज़े का बटन… और बाथरूम का दरवाज़ा भी! पहले कौन दबाएगा?"}}
 ];
+
+// 이어 보기(모음 영상). 새 모음이 나오면 주소(vid)·그림(img)·글만 바꾸면 돼요. h=제목, tag=노란 딱지, t=영상 이름, d=설명
+const ALL = {vid:"GGJq8bhS4gE",img:"img/all1.jpg",
+ ko:{h:"1~10화 이어 보기",tag:"40분",t:"진진팝 1~10화 모아보기",d:"신나는 킥보드 대결로 시작해서 잠자리 이야기로 끝나요. 쉬지 않고 이어서 볼 수 있어요."},
+ en:{h:"Watch Episodes 1–10 Nonstop",tag:"40 min",t:"JINJINPOP Episodes 1–10",d:"It starts with a speedy scooter race and ends at bedtime. Ten episodes in a row, with no breaks."},
+ ja:{h:"第1〜10話をつづけて見る",tag:"40分",t:"ジンジンポップ 第1〜10話まとめ",d:"キックボード対決からはじまって、おやすみのお話でおしまい。とぎれずにつづけて見られます。"},
+ "zh-Hant":{h:"第1～10集連續看",tag:"40分鐘",t:"JINJINPOP 第1～10集合輯",d:"從刺激的滑板車對決開始，以睡前故事結束，中間不中斷。"},
+ "zh-Hans":{h:"第1～10集连续看",tag:"40分钟",t:"JINJINPOP 第1～10集合辑",d:"从刺激的滑板车对决开始，以睡前故事结束，中间不中断。"},
+ es:{h:"Episodios 1 al 10 sin parar",tag:"40 min",t:"JINJINPOP: episodios 1 al 10",d:"Empieza con una veloz carrera de patinetes y termina a la hora de dormir. Diez episodios seguidos, sin pausas."},
+ pt:{h:"Episódios 1 a 10 sem parar",tag:"40 min",t:"JINJINPOP: episódios 1 a 10",d:"Começa com uma corrida de patinete bem rápida e termina na hora de dormir. Dez episódios seguidos, sem pausas."},
+ fr:{h:"Les épisodes 1 à 10 à la suite",tag:"40 min",t:"JINJINPOP : épisodes 1 à 10",d:"Ça commence par une course de trottinettes à toute vitesse et ça finit à l'heure du dodo. Dix épisodes d'affilée, sans pause."},
+ de:{h:"Folgen 1–10 am Stück",tag:"40 Min.",t:"JINJINPOP Folgen 1–10",d:"Los geht's mit einem rasanten Rollerrennen, und am Ende geht es ins Bett. Zehn Folgen hintereinander, ganz ohne Pause."},
+ id:{h:"Episode 1–10 Tanpa Jeda",tag:"40 menit",t:"JINJINPOP Episode 1–10",d:"Dimulai dengan balapan skuter yang seru dan ditutup saat waktunya tidur. Sepuluh episode berturut-turut."},
+ th:{h:"ดูตอนที่ 1–10 ต่อเนื่อง",tag:"40 นาที",t:"JINJINPOP รวมตอนที่ 1–10",d:"เริ่มด้วยศึกแข่งสกู๊ตเตอร์สุดเร็ว แล้วจบด้วยเวลาเข้านอน ดูต่อเนื่องได้เลยไม่มีหยุด"},
+ vi:{h:"Xem liền mạch tập 1–10",tag:"40 phút",t:"JINJINPOP tập 1–10",d:"Mở đầu bằng cuộc đua xe trượt siêu nhanh và kết thúc vào giờ đi ngủ. Mười tập liên tiếp, không ngắt quãng."},
+ hi:{h:"एपिसोड 1–10 लगातार देखें",tag:"40 मिनट",t:"JINJINPOP एपिसोड 1–10",d:"शुरुआत तेज़ स्कूटर रेस से और अंत सोने के समय पर। दसों एपिसोड एक साथ, बिना रुके।"}
+};
 
 // 화면 글자 (data-k 이름 → 말별 글)
 const T = {
@@ -614,17 +640,25 @@ const tx = s => cur==="fr" ? s.replace(/ ([!?:;»])/g,"\u00a0$1").replace(/« /g
 const watch = id => "https://www.youtube.com/watch?v="+id;
 const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-function render(lang){
- const t=T[lang], e=EPS[0], et=tx(e.t[lang]);
- document.getElementById("latestBox").innerHTML =
-  `<div class="player" id="player" role="button" tabindex="0" aria-label="${esc(et)}">
-     <img src="img/ep${e.n}.jpg" alt=""><span class="play"></span></div>
-   <div><span class="tag">${esc(t.new)} · ${esc(t.ep(e.n))}</span>
-     <h3>${esc(et)}</h3><p>${esc(tx(e.d[lang]))}</p>
-     <a class="btn red" href="${watch(e.id)}" target="_blank" rel="noopener">${esc(t.yt)}</a></div>`;
- const p=document.getElementById("player");
- const start=()=>{p.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${e.id}?autoplay=1&rel=0&hl=${lang}" title="${esc(et)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;p.style.cursor="default";p.onclick=p.onkeydown=null;p.removeAttribute("role");p.removeAttribute("tabindex");p.removeAttribute("aria-label");};
+// 큰 영상 칸 하나 (새로 나온 이야기, 이어 보기)
+function big(box,lang,v){
+ const el=document.getElementById(box);
+ el.innerHTML=
+  `<div class="player" role="button" tabindex="0" aria-label="${esc(v.t)}">
+     <img src="${v.img}" alt=""><span class="play"></span></div>
+   <div><span class="tag">${esc(v.tag)}</span>
+     <h3>${esc(v.t)}</h3><p>${esc(v.d)}</p>
+     <a class="btn red" href="${watch(v.id)}" target="_blank" rel="noopener">${esc(T[lang].yt)}</a></div>`;
+ const p=el.querySelector(".player");
+ const start=()=>{p.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&hl=${lang}" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;p.style.cursor="default";p.onclick=p.onkeydown=null;p.removeAttribute("role");p.removeAttribute("tabindex");p.removeAttribute("aria-label");};
  p.onclick=start; p.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();start();}};
+}
+
+function render(lang){
+ const t=T[lang], e=EPS[0], a=ALL[lang];
+ big("latestBox",lang,{id:e.id,img:`img/ep${e.n}.jpg`,tag:t.new+" · "+t.ep(e.n),t:tx(e.t[lang]),d:tx(e.d[lang])});
+ document.getElementById("allH").textContent=tx(a.h);
+ big("allBox",lang,{id:ALL.vid,img:ALL.img,tag:a.tag,t:tx(a.t),d:tx(a.d)});
  document.getElementById("epList").innerHTML = EPS.map(x=>
   `<a class="ep" href="${watch(x.id)}" target="_blank" rel="noopener">
     <div class="th"><img src="img/ep${x.n}.jpg" alt="" loading="lazy"><span class="num">${esc(t.ep(x.n))}</span></div>
